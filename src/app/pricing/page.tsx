@@ -31,15 +31,15 @@ const PLANS = [
   {
     id: "restaurant",
     icon: UtensilsCrossed,
-    iconColor: "text-[#25D366]",
-    iconBg: "bg-[#25D366]/10",
+    iconColor: "text-[#1B4332]",
+    iconBg: "bg-[#1B4332]/10",
     name: "Restaurants & Cafes",
     tagline: "Table reservations via WhatsApp",
     originalPrice: 1999,
     launchPrice: 999,
     period: "/ month",
     badge: "Most Popular",
-    badgeColor: "bg-[#25D366]/10 text-[#25D366] border-[#25D366]/20",
+    badgeColor: "bg-[#1B4332]/10 text-[#1B4332] border-[#1B4332]/20",
     highlight: true,
     features: [
       "Up to 200 bookings/month",
@@ -115,20 +115,20 @@ export default function PricingPage() {
       <Navbar />
       <main className="flex-1 pt-16">
         {/* Hero */}
-        <section className="py-20 bg-gradient-to-b from-[#0d1a0f] to-[#0a0a0a] relative overflow-hidden">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#25D366]/5 rounded-full blur-3xl pointer-events-none" />
+        <section className="py-20 bg-gradient-to-b from-[#F3ECDA] to-[#FAF6EE] relative overflow-hidden">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#1B4332]/5 rounded-full blur-3xl pointer-events-none" />
           <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center relative">
-            <div className="inline-flex items-center gap-2 bg-[#25D366]/10 border border-[#25D366]/20 rounded-full px-4 py-2 mb-6">
-              <Star className="w-4 h-4 text-[#25D366] fill-[#25D366]" />
-              <span className="text-[#25D366] text-sm font-dm-sans font-medium">
+            <div className="inline-flex items-center gap-2 bg-[#1B4332]/10 border border-[#1B4332]/20 rounded-full px-4 py-2 mb-6">
+              <Star className="w-4 h-4 text-[#1B4332] fill-[#1B4332]" />
+              <span className="text-[#1B4332] text-sm font-dm-sans font-medium">
                 Launch pricing — limited time
               </span>
             </div>
-            <h1 className="font-syne text-4xl sm:text-6xl font-bold text-white mb-5">
+            <h1 className="font-syne text-4xl sm:text-6xl font-bold text-[#1F2A22] mb-5">
               Simple, affordable{" "}
               <span className="gradient-text">pricing</span>
             </h1>
-            <p className="text-[#a3a3a3] text-lg font-dm-sans leading-relaxed">
+            <p className="text-[#5B6B55] text-lg font-dm-sans leading-relaxed">
               Built for real businesses in Tier 2 India. No hidden fees, no
               per-booking charges, no surprises.
             </p>
@@ -159,8 +159,8 @@ export default function PricingPage() {
                     key={id}
                     className={`card-dark p-6 flex flex-col relative ${
                       highlight
-                        ? "border-[#25D366]/40 glow-green"
-                        : "hover:border-[#333]"
+                        ? "border-[#1B4332]/40 glow-green"
+                        : "hover:border-[#D9CDA9]"
                     } transition-all`}
                   >
                     {/* Badge */}
@@ -174,10 +174,10 @@ export default function PricingPage() {
                     </div>
 
                     {/* Name */}
-                    <h3 className="font-syne text-lg font-bold text-white mb-1">
+                    <h3 className="font-syne text-lg font-bold text-[#1F2A22] mb-1">
                       {name}
                     </h3>
-                    <p className="text-[#666] text-xs font-dm-sans mb-5 leading-relaxed">
+                    <p className="text-[#6E7D64] text-xs font-dm-sans mb-5 leading-relaxed">
                       {tagline}
                     </p>
 
@@ -187,15 +187,15 @@ export default function PricingPage() {
                         <span className="font-syne text-4xl font-bold gradient-text">
                           ₹{launchPrice.toLocaleString("en-IN")}
                         </span>
-                        <span className="text-[#666] text-sm font-dm-sans">
+                        <span className="text-[#6E7D64] text-sm font-dm-sans">
                           {period}
                         </span>
                       </div>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className="text-[#555] text-sm line-through font-dm-sans">
+                        <span className="text-[#8A9A80] text-sm line-through font-dm-sans">
                           ₹{originalPrice.toLocaleString("en-IN")}
                         </span>
-                        <span className="text-[#25D366] text-xs font-dm-sans font-semibold">
+                        <span className="text-[#1B4332] text-xs font-dm-sans font-semibold">
                           {Math.round((1 - launchPrice / originalPrice) * 100)}% off launch
                         </span>
                       </div>
@@ -205,8 +205,8 @@ export default function PricingPage() {
                     <ul className="space-y-2.5 mb-8 flex-1">
                       {features.map((f) => (
                         <li key={f} className="flex items-start gap-2 text-sm">
-                          <CheckCircle className="w-4 h-4 text-[#25D366] flex-shrink-0 mt-0.5" />
-                          <span className="text-[#a3a3a3] font-dm-sans">{f}</span>
+                          <CheckCircle className="w-4 h-4 text-[#1B4332] flex-shrink-0 mt-0.5" />
+                          <span className="text-[#5B6B55] font-dm-sans">{f}</span>
                         </li>
                       ))}
                     </ul>
@@ -215,7 +215,7 @@ export default function PricingPage() {
                     <RazorpayButton
                       amount={launchPrice}
                       planName={name}
-                      description={`NOQ ${name} Plan — Queue-Free Slot Booking`}
+                      description={`GoodbyeQ ${name} Plan — Queue-Free Slot Booking`}
                     />
                   </div>
                 )
@@ -224,14 +224,14 @@ export default function PricingPage() {
 
             {/* Inclusions */}
             <div className="mt-12 card-dark p-6 sm:p-8">
-              <p className="text-center text-[#a3a3a3] font-dm-sans text-sm mb-5">
+              <p className="text-center text-[#5B6B55] font-dm-sans text-sm mb-5">
                 All plans include:
               </p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {INCLUSIONS.map((item) => (
                   <div key={item} className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-[#25D366] flex-shrink-0" />
-                    <span className="text-[#a3a3a3] text-sm font-dm-sans">{item}</span>
+                    <CheckCircle className="w-4 h-4 text-[#1B4332] flex-shrink-0" />
+                    <span className="text-[#5B6B55] text-sm font-dm-sans">{item}</span>
                   </div>
                 ))}
               </div>
@@ -240,16 +240,16 @@ export default function PricingPage() {
         </section>
 
         {/* FAQ pricing */}
-        <section className="py-16 bg-[#111111]">
+        <section className="py-16 bg-[#F1EADD]">
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
-            <h2 className="font-syne text-2xl font-bold text-white text-center mb-10">
+            <h2 className="font-syne text-2xl font-bold text-[#1F2A22] text-center mb-10">
               Pricing questions
             </h2>
             <div className="space-y-4">
               {[
                 {
                   q: "Is there a free trial?",
-                  a: "We offer a 7-day free trial on all plans. No credit card required to start.",
+                  a: "We don't offer free trials, but setup is quick and our team walks you through everything live on WhatsApp before you commit.",
                 },
                 {
                   q: "Are there any per-booking charges?",
@@ -265,8 +265,8 @@ export default function PricingPage() {
                 },
               ].map(({ q, a }) => (
                 <div key={q} className="card-dark p-5">
-                  <h3 className="font-syne font-semibold text-white mb-1.5 text-sm">{q}</h3>
-                  <p className="text-[#a3a3a3] font-dm-sans text-sm leading-relaxed">{a}</p>
+                  <h3 className="font-syne font-semibold text-[#1F2A22] mb-1.5 text-sm">{q}</h3>
+                  <p className="text-[#5B6B55] font-dm-sans text-sm leading-relaxed">{a}</p>
                 </div>
               ))}
             </div>
@@ -276,16 +276,16 @@ export default function PricingPage() {
         {/* CTA */}
         <section className="py-20">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
-            <h2 className="font-syne text-3xl font-bold text-white mb-4">
+            <h2 className="font-syne text-3xl font-bold text-[#1F2A22] mb-4">
               Not sure which plan fits?
             </h2>
-            <p className="text-[#a3a3a3] font-dm-sans mb-8">
+            <p className="text-[#5B6B55] font-dm-sans mb-8">
               Chat with us on WhatsApp and we&apos;ll help you pick the right one
               for your business.
             </p>
             <WhatsAppButton
               text="Talk to Us on WhatsApp"
-              message="Hi NOQ! I need help choosing the right plan for my business"
+              message="Hi GoodbyeQ! I need help choosing the right plan for my business"
               size="lg"
             />
           </div>
