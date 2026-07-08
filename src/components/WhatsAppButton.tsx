@@ -10,8 +10,8 @@ interface WhatsAppButtonProps {
 
 export default function WhatsAppButton({
   text = "Book via WhatsApp",
-  message = "Hi NOQ, I want to book a slot",
-  phone = "917300950101",
+  message = "Hi GoodbyeQ, I want to book a slot",
+  phone = "917073265666",
   className,
   size = "md",
 }: WhatsAppButtonProps) {

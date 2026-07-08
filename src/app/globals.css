@@ -2,15 +2,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #111111;
-  --bg-card: #181818;
-  --accent-green: #25D366;
-  --accent-green-light: #4ade80;
-  --accent-purple: #7c3aed;
-  --text-primary: #f5f5f5;
-  --text-secondary: #a3a3a3;
-  --border: #262626;
+  /* GoodbyeQ theme: forest green + warm cream + gold */
+  --bg-primary: #FAF6EE;
+  --bg-secondary: #F1EADD;
+  --bg-card: #FFFFFF;
+  --accent-forest: #1B4332;
+  --accent-forest-light: #2D6A4F;
+  --accent-gold: #C9A227;
+  --accent-gold-light: #E0C468;
+  --text-primary: #1F2A22;
+  --text-secondary: #5B6B55;
+  --border: #E4DAC0;
+  --whatsapp-green: #25D366;
 }
 
 * {
@@ -43,22 +46,24 @@ h1, h2, h3, h4, h5, h6 {
   font-family: 'DM Sans', sans-serif;
 }
 
+/* Forest green -> gold gradient, the GoodbyeQ brand signature */
 .gradient-text {
-  background: linear-gradient(135deg, #25D366 0%, #4ade80 50%, #22c55e 100%);
+  background: linear-gradient(135deg, var(--accent-forest) 0%, var(--accent-forest-light) 55%, var(--accent-gold) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .gradient-text-purple {
-  background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+  background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
+/* WhatsApp CTAs intentionally keep official WhatsApp green — recognizable action color */
 .whatsapp-btn {
-  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  background: linear-gradient(135deg, var(--whatsapp-green) 0%, #128C7E 100%);
   color: white;
   border: none;
   cursor: pointer;
@@ -67,7 +72,21 @@ h1, h2, h3, h4, h5, h6 {
 
 .whatsapp-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
+}
+
+/* Primary brand button (forest green) for non-WhatsApp CTAs */
+.brand-btn {
+  background: linear-gradient(135deg, var(--accent-forest) 0%, var(--accent-forest-light) 100%);
+  color: #FAF6EE;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.brand-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(27, 67, 50, 0.3);
 }
 
 .card-dark {
@@ -77,7 +96,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .glow-green {
-  box-shadow: 0 0 30px rgba(37, 211, 102, 0.15);
+  box-shadow: 0 0 30px rgba(201, 162, 39, 0.18);
 }
 
 ::-webkit-scrollbar {
@@ -89,12 +108,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: #D9CDA9;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #8A9A80;
 }
 
 @keyframes fadeInUp {
@@ -110,10 +129,10 @@ h1, h2, h3, h4, h5, h6 {
 
 @keyframes pulse-green {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4);
+    box-shadow: 0 0 0 0 rgba(27, 67, 50, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+    box-shadow: 0 0 0 10px rgba(27, 67, 50, 0);
   }
 }
 
@@ -123,4 +142,39 @@ h1, h2, h3, h4, h5, h6 {
 
 .animate-pulse-green {
   animation: pulse-green 2s infinite;
+}
+
+/* Hindi / English bilingual toggle (body class flips visibility) */
+.en { display: inline; }
+.hi { display: none; }
+body.hindi .en { display: none; }
+body.hindi .hi { display: inline; }
+
+/* RETA chat widget */
+.reta-widget-btn {
+  background: linear-gradient(135deg, var(--accent-forest) 0%, var(--accent-forest-light) 100%);
+  box-shadow: 0 6px 20px rgba(27, 67, 50, 0.35);
+}
+
+.reta-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.reta-bubble-user {
+  background: var(--accent-forest);
+  color: #FAF6EE;
+}
+
+.reta-bubble-bot {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+/* Location detector pill */
+.location-pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
 }
