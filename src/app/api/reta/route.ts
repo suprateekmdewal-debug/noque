@@ -23,7 +23,51 @@ What you should do:
 - If asked something you're unsure about (exact pricing, refund policy specifics, launch dates), say you're not 100% sure and point them to WhatsApp for a confirmed answer — don't make up numbers or policies.
 - Never discuss or reference other Future Unboxed India brands unless the visitor asks.`;
 
+// Request limits, counted by the shared Supabase function rate_hit (it can only count; the table is not readable).
+// If the limiter can't be reached, the request is allowed.
+async function allow(key: string, limit: number, windowSecs: number): Promise<boolean> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anon) return true;
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 1200);
+  try {
+    const r = await fetch(`${url}/rest/v1/rpc/rate_hit`, {
+      method: "POST",
+      signal: ctrl.signal,
+      headers: { "Content-Type": "application/json", apikey: anon, Authorization: `Bearer ${anon}` },
+      body: JSON.stringify({ p_key: key, p_limit: limit, p_window_secs: windowSecs }),
+    });
+    if (!r.ok) return true;
+    return (await r.json()) !== false;
+  } catch {
+    return true;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
 export async function POST(req: NextRequest) {
+  // Only GoodbyeQ's own pages may use RETA.
+  const origin = req.headers.get("origin");
+  const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "";
+  if (origin) {
+    let ok = false;
+    try { ok = new URL(origin).host === host; } catch { ok = false; }
+    if (!ok) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
+  const ip = (req.headers.get("x-real-ip") || (req.headers.get("x-forwarded-for") || "").split(",")[0] || "unknown").trim().slice(0, 64);
+  const ok =
+    (await allow(`gbq-reta:ip:${ip}`, 20, 3600)) &&
+    (await allow(`gbq-reta:ipday:${ip}`, 60, 86400)) &&
+    (await allow("gbq-reta:all", 1500, 86400));
+  if (!ok) {
+    return NextResponse.json(
+      { error: "Bahut saare messages ho gaye. Thodi der baad try karo, ya WhatsApp karo: +91 70732 65666" },
+      { status: 429 }
+    );
+  }
+
   try {
     const apiKey = process.env.ANTHROPIC_API_KEY;
     if (!apiKey) {
@@ -48,10 +92,10 @@ export async function POST(req: NextRequest) {
 
     // Keep the payload small and well-formed: only role + content, last 20 turns.
     const trimmedMessages = messages
-      .slice(-20)
+      .slice(-10)
       .map((m: { role: string; content: string }) => ({
         role: m.role === "assistant" ? "assistant" : "user",
-        content: String(m.content ?? "").slice(0, 4000),
+        content: String(m.content ?? "").slice(0, 1000),
       }));
 
     const response = await fetch("https://api.anthropic.com/v1/messages", {
